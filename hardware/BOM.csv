@@ -1,0 +1,11 @@
+composant,reference,quantite,prix_unitaire_eur,fournisseur,lien,statut,notes
+Camera,,1,,,,a trouver,webcam existante ou module Pi
+Laser ligne 650 nm,,1,,,,a trouver,eviter la classe 3R sans carter
+Moteur pas a pas NEMA17,,1,,,,a trouver,recuperation possible
+Driver moteur,TMC2209 ou A4988,1,,,,a trouver,
+Microcontroleur,ESP32 ou Arduino Nano,1,,,,a trouver,
+Alimentation 12 V,,1,,,,a trouver,recuperation possible
+Roulement plateau,,1,,,,a trouver,
+Visserie et cables,,1,,,,a trouver,
+Damier de calibration,,1,0,impression,,a faire,coller sur support rigide plat
+Fond noir mat,,1,,,,a trouver,
