@@ -1,7 +1,7 @@
 # Cahier des charges : scanner 3D à ligne laser et plateau tournant
 
-Version 0.1, 11 décembre 2026
-Statut : à valider (les valeurs marquées **[à confirmer]** sont des propositions de départ)
+Version 0.3, 25 décembre 2026
+Statut : hypothèses validées les 12 et 25 décembre 2026 ; points encore ouverts en section 11
 
 ## 1. Contexte et objectif
 
@@ -14,6 +14,8 @@ Objectifs pédagogiques et techniques :
 
 ## 2. Périmètre
 
+**Cible prioritaire** : pièces mécaniques (pièces usinées, moulées ou imprimées), en vue de la rétro-ingénierie.
+
 **Inclus**
 - scanner de bureau à ligne laser, caméra fixe et plateau tournant motorisé ;
 - logiciel de capture, de calibration et de reconstruction (Python) ;
@@ -22,7 +24,7 @@ Objectifs pédagogiques et techniques :
 
 **Exclus (version 1)**
 - scan d'objets de plus de 15 cm ;
-- surfaces transparentes ou très brillantes sans traitement préalable ;
+- surfaces transparentes ; les surfaces métalliques brillantes ou sombres sont traitées avec une matité artificielle (spray ou poudre) ;
 - scan à main levée ;
 - reconstruction automatique d'un modèle CAO paramétrique (hors périmètre, étape ultérieure possible).
 
@@ -42,22 +44,23 @@ Objectifs pédagogiques et techniques :
 
 | Réf. | Critère | Valeur visée | Méthode de vérification |
 |---|---|---|---|
-| EP1 | Volume de l'objet | max. 150 x 150 x 150 mm **[à confirmer]** | Essai sur un objet aux dimensions limites |
-| EP2 | Justesse | écart sur le diamètre d'une sphère étalon ≤ 0,5 mm **[à confirmer]** | Sphère de diamètre connu, ajustement par moindres carrés |
-| EP3 | Bruit | écart-type de l'ajustement de la sphère ≤ 0,3 mm **[à confirmer]** | Idem |
-| EP4 | Répétabilité | écart entre 10 scans successifs ≤ 0,3 mm **[à confirmer]** | Comparaison nuage à nuage (CloudCompare) |
-| EP5 | Durée d'un scan | ≤ 10 minutes pour 200 à 400 profils | Chronométrage |
-| EP6 | Résolution angulaire | ≤ 1,8° par pas (réglable jusqu'à 0,5°) | Contrôle du firmware |
-| EP7 | Surfaces | objets mats (matité artificielle autorisée) | Essais sur plusieurs matériaux |
+| EP1 | Volume de l'objet | max. 150 x 150 x 150 mm | Essai sur un objet aux dimensions limites |
+| EP2 | Justesse | écart sur le diamètre d'une sphère étalon ≤ 0,5 mm | Sphère de diamètre connu, ajustement par moindres carrés |
+| EP3 | Bruit | écart-type de l'ajustement de la sphère ≤ 0,3 mm | Idem |
+| EP4 | Répétabilité | écart entre 10 scans successifs ≤ 0,3 mm | Comparaison nuage à nuage (CloudCompare) |
+| EP5 | Durée d'un scan | mode standard (pas 0,5°, 720 profils) ≤ 10 minutes ; mode fin (pas 0,25°, 1440 profils) ≤ 15 minutes | Chronométrage |
+| EP6 | Résolution angulaire | ≤ 1° par pas, réglable jusqu'à 0,25° | Contrôle du firmware |
+| EP7 | Surfaces | pièces mécaniques imprimées en 3D, mates (PLA, PETG) ; autres matériaux (métal usiné, aluminium) en second temps, avec spray matifiant | Essais sur plusieurs matériaux, avec et sans spray |
+| EP8 | Détails fins | congé de rayon 2 mm restitué (au moins 5 points sur l'arc) : pixel ≤ 0,2 mm sur la pièce (caméra ≥ 1080p) et pas ≤ 0,5° à 75 mm de l'axe | Pièce test avec congés de 2, 3 et 5 mm, mesure du rayon sur le nuage |
 
 ## 5. Contraintes
 
 | Contrainte | Valeur |
 |---|---|
-| Budget plafond | **80 €** (hors outillage déjà possédé) **[à confirmer]** |
-| Délai | environ 5 mois, soit une fin de projet mi-mai 2027 |
+| Budget | pris en charge par l'école, complété par de la récupération ; repère de 80 à 100 € pour rester reproductible |
+| Délai | échéance maximale de 12 mois (décembre 2027) ; objectif : terminer le plus tôt possible, trajectoire visée mi-mai 2027 |
 | Temps disponible | quelques heures par semaine, rythme étudiant |
-| Fabrication | pièces imprimées en 3D (école ou fablab) et découpe simple |
+| Fabrication | imprimante 3D accessible ; découpe simple |
 | Logiciels | gratuits ou open source uniquement |
 | Alimentation | 12 V continu, faible puissance |
 | Environnement | utilisation en intérieur, lumière ambiante atténuée, fond noir mat |
@@ -96,6 +99,7 @@ Objectifs pédagogiques et techniques :
 
 | Risque | Probabilité | Impact | Parade |
 |---|---|---|---|
+| Surfaces métalliques brillantes ou sombres (cible principale) | élevée | élevé | Spray ou poudre matifiante, réglage d'exposition, éventuellement laser vert, plusieurs passes |
 | Calibration imprécise (plan laser, axe du plateau) | élevée | élevé | Procédure rigoureuse, mesures répétées, vérification sur sphère |
 | Jeu ou balourd du plateau | moyenne | élevé | Roulement adapté, plateau centré, test à vide |
 | Mise au point de la caméra qui dérive | moyenne | élevé | Verrouillage mécanique, recalibration à chaque changement |
@@ -115,10 +119,23 @@ Objectifs pédagogiques et techniques :
 | J4 | Réalisation : mécanique, électronique, firmware, logiciel, calibration | mars à avril 2027 |
 | J5 | Validation : sphère étalon, répétabilité, cas difficiles, bilan | avril à mai 2027 |
 
-## 10. Hypothèses à confirmer
+## 10. Hypothèses confirmées (12 décembre 2026)
 
-1. Volume max de 150 mm de côté et précision de 0,5 mm suffisent pour tes usages (sinon on adapte la géométrie et la caméra).
-2. Budget plafond de 80 € (récupération incluse ou non ?).
-3. Caméra retenue : webcam actuelle ou autre ; accès ou non à une imprimante 3D.
-4. Contrainte de délai éventuelle (rendu à l'école, stage, soutenance).
-5. Objets visés en priorité (pièces mécaniques mates, objets décoratifs, pièces de véhicule léger).
+1. Volume max de 150 mm de côté et précision de 0,5 mm : valeurs de départ validées ; à resserrer si les pièces mécaniques visées l'exigent (à rediscuter après la simulation).
+2. Budget pris en charge par l'école, avec de la récupération.
+3. Caméra : une autre que la webcam actuelle (modèle à choisir). Imprimante 3D accessible.
+4. Délai : 12 mois maximum, mais objectif de terminer le plus tôt possible.
+5. Cibles prioritaires : pièces mécaniques.
+
+### Précisions du 25 décembre 2026
+
+6. Plus grande pièce : 150 mm.
+7. Pièces à numériser : imprimées en 3D, surface mate.
+8. Détails fins à restituer : congés, rayon minimal 2 mm.
+9. Caméra : 1080p minimum, mise au point verrouillable, modèle à choisir.
+
+## 11. Points encore ouverts
+
+- Modèle de caméra (critères dans `docs/architecture.md` et exigence EP8).
+- Couleurs des pièces imprimées : le noir mat et les filaments translucides sont les cas difficiles à tester.
+- Accès à l'imprimante 3D (lieu, matériaux disponibles, tolérances) et aux outils de l'école.
